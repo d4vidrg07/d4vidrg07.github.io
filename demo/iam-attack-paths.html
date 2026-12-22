@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-znqeHynmts4vO2lvJwVJdmWmWdcFV5+OXJ/pp/cx28c='">
+<title>IAM attack paths</title>
+<style>
+:root{--bg:#f6f7f5;--panel:#fff;--ink:#1c2321;--soft:#5b6662;--line:#d5dbd7;
+--bad:#b3261e;--doubt:#8a5a00;--admin:#29527a;--none:#3f6b4f}
+@media (prefers-color-scheme:dark){:root{--bg:#141917;--panel:#1c2320;--ink:#e6ebe8;
+--soft:#a0aca6;--line:#34403b;--bad:#ff9288;--doubt:#eec06a;--admin:#93bfe8;--none:#93c9a6}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1120px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:1.7rem;margin:0 0 4px}h2{font-size:1.2rem;margin:40px 0 12px}
+p{margin:0 0 12px;max-width:72ch}.soft{color:var(--soft)}
+.counts{display:flex;flex-wrap:wrap;gap:8px 28px;margin:20px 0 0;padding:0;list-style:none}
+.counts b{font-size:1.5rem;margin-right:6px}
+.bad{--c:var(--bad)}.doubt{--c:var(--doubt)}.admin{--c:var(--admin)}.none{--c:var(--none)}
+.counts b,.verdict{color:var(--c)}
+.graph{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:6px}
+svg{display:block}svg text{fill:var(--ink);font:14px system-ui,sans-serif}
+svg .kind{fill:var(--soft);font-size:12px}
+.box{fill:var(--panel);stroke:var(--c,var(--soft));stroke-width:1.5}
+.edge{fill:none;stroke:var(--soft);stroke-width:1.5}.edge.maybe{stroke-dasharray:6 5}
+.edge.cut{stroke:var(--bad);stroke-width:2.5}
+#tip{fill:var(--soft)}
+svg.picking .edge,svg.picking .node{opacity:.18}
+svg.picking .edge.on,svg.picking .node.on{opacity:1}svg.picking .edge.on{stroke-width:3}
+details{background:var(--panel);border:1px solid var(--line);border-radius:6px;margin:0 0 8px}
+summary{cursor:pointer;padding:10px 14px;overflow-wrap:anywhere}
+summary:focus-visible{outline:3px solid var(--admin);outline-offset:2px}
+.verdict{font-weight:600;font-size:.85rem;margin-right:10px}
+.inside{padding:0 14px 12px}ol{padding-left:22px;margin:0}li{margin:0 0 10px}
+code{font-size:.9em;overflow-wrap:anywhere}a{color:var(--admin)}
+</style>
+</head>
+<body>
+<main>
+<h1>IAM attack paths</h1>
+<p class="soft">Which identities of this AWS account could become administrator, and how to stop them.</p>
+<ul class="counts"><li class="bad"><b>6</b>vulnerable</li><li class="doubt"><b>0</b>uncertain</li><li class="admin"><b>2</b>administrator</li><li class="none"><b>2</b>no path found</li></ul>
+<h2>Graph</h2>
+<p class="soft">An arrow means that one identity can take the permissions of the next one. Dashed arrows are uncertain. Red arrows are the relations to cut.</p>
+<div class="graph" tabindex="0" role="region" aria-label="Graph of attack paths"><svg width="1048" height="406" viewBox="0 0 1048 406" role="img" aria-label="Arrows go from each identity to the ones it can become. The list below has the same data."><defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs><path class="edge" id="n1-n0" d="M754 203C794 203 794 203 834 203" marker-end="url(#tip)"><title>has full access</title></path><path class="edge cut" id="n2-n9" d="M484 86C524 86 524 47 564 47" marker-end="url(#tip)"><title>run a new Lambda function as role/lambda-admin</title></path><path class="edge" id="n3-n2" d="M214 164C254 164 254 86 294 86" marker-end="url(#tip)"><title>create an access key for user/bob</title></path><path class="edge" id="n3-n7" d="M214 164C254 164 254 164 294 164" marker-end="url(#tip)"><title>create an access key for user/ci-deploy</title></path><path class="edge cut" id="n4-n11" d="M484 242C524 242 524 281 564 281" marker-end="url(#tip)"><title>join group/Admins</title></path><path class="edge cut" id="n4-n12" d="M484 242C534 242 534 320 484 320" marker-end="url(#tip)"><title>join group/Developers</title></path><path class="edge" id="n4-n13" d="M294 242C254 242 254 242 214 242" marker-end="url(#tip)"><title>join group/HelpDesk</title></path><path class="edge cut" id="n5-n0" d="M754 359C794 359 794 203 834 203" marker-end="url(#tip)"><title>edit policy/TeamPolicy, attached to user/erin</title></path><path class="edge" id="n7-n8" d="M484 164C524 164 524 125 564 125" marker-end="url(#tip)"><title>assume role/pipeline</title></path><path class="edge cut" id="n8-n0" d="M754 125C794 125 794 203 834 203" marker-end="url(#tip)"><title>iam:PutRolePolicy on role/pipeline</title></path><path class="edge" id="n9-n0" d="M754 47C794 47 794 203 834 203" marker-end="url(#tip)"><title>has full access</title></path><path class="edge" id="n11-n0" d="M754 281C794 281 794 203 834 203" marker-end="url(#tip)"><title>has full access</title></path><path class="edge" id="n12-n9" d="M484 320C524 320 524 47 564 47" marker-end="url(#tip)"><title>run a new Lambda function as role/lambda-admin</title></path><path class="edge" id="n13-n2" d="M214 242C254 242 254 86 294 86" marker-end="url(#tip)"><title>create an access key for user/bob</title></path><path class="edge" id="n13-n7" d="M214 242C254 242 254 164 294 164" marker-end="url(#tip)"><title>create an access key for user/ci-deploy</title></path><g class="node admin" id="n0"><title>ADMIN</title><rect class="box" x="834" y="180" width="190" height="46" rx="5"/><text x="846" y="200">Administrator</text><text class="kind" x="846" y="217">goal</text></g><g class="node admin" id="n9"><title>arn:aws:iam::111122223333:role/lambda-admin</title><rect class="box" x="564" y="24" width="190" height="46" rx="5"/><text x="576" y="44">lambda-admin</text><text class="kind" x="576" y="61">role</text></g><g class="node bad" id="n8"><title>arn:aws:iam::111122223333:role/pipeline</title><rect class="box" x="564" y="102" width="190" height="46" rx="5"/><text x="576" y="122">pipeline</text><text class="kind" x="576" y="139">role</text></g><g class="node admin" id="n1"><title>arn:aws:iam::111122223333:user/alice</title><rect class="box" x="564" y="180" width="190" height="46" rx="5"/><text x="576" y="200">alice</text><text class="kind" x="576" y="217">user</text></g><g class="node bad" id="n11"><title>arn:aws:iam::111122223333:user/dave + arn:aws:iam::111122223333:group/Admins</title><rect class="box" x="564" y="258" width="190" height="46" rx="5"/><text x="576" y="278">dave (in Admins)</text><text class="kind" x="576" y="295">user after joining a group</text></g><g class="node bad" id="n5"><title>arn:aws:iam::111122223333:user/erin</title><rect class="box" x="564" y="336" width="190" height="46" rx="5"/><text x="576" y="356">erin</text><text class="kind" x="576" y="373">user</text></g><g class="node bad" id="n2"><title>arn:aws:iam::111122223333:user/bob</title><rect class="box" x="294" y="63" width="190" height="46" rx="5"/><text x="306" y="83">bob</text><text class="kind" x="306" y="100">user</text></g><g class="node bad" id="n7"><title>arn:aws:iam::111122223333:user/ci-deploy</title><rect class="box" x="294" y="141" width="190" height="46" rx="5"/><text x="306" y="161">ci-deploy</text><text class="kind" x="306" y="178">user</text></g><g class="node bad" id="n4"><title>arn:aws:iam::111122223333:user/dave</title><rect class="box" x="294" y="219" width="190" height="46" rx="5"/><text x="306" y="239">dave</text><text class="kind" x="306" y="256">user</text></g><g class="node bad" id="n12"><title>arn:aws:iam::111122223333:user/dave + arn:aws:iam::111122223333:group/Developers</title><rect class="box" x="294" y="297" width="190" height="46" rx="5"/><text x="306" y="317">dave (in Developers)</text><text class="kind" x="306" y="334">user after joining a group</text></g><g class="node bad" id="n3"><title>arn:aws:iam::111122223333:user/carol</title><rect class="box" x="24" y="141" width="190" height="46" rx="5"/><text x="36" y="161">carol</text><text class="kind" x="36" y="178">user</text></g><g class="node bad" id="n13"><title>arn:aws:iam::111122223333:user/dave + arn:aws:iam::111122223333:group/HelpDesk</title><rect class="box" x="24" y="219" width="190" height="46" rx="5"/><text x="36" y="239">dave (in HelpDesk)</text><text class="kind" x="36" y="256">user after joining a group</text></g></svg></div>
+<h2>Relations to cut</h2>
+<p>Removing these 5 relations is the smallest change that stops every path that was found.</p><ol><li><strong>bob → lambda-admin</strong><br>Limit iam:PassRole to the ARN of the roles that the identity really has to pass.</li><li><strong>dave → dave (in Admins)</strong><br>Limit iam:AddUserToGroup to the ARN of groups without privileges.</li><li><strong>dave → dave (in Developers)</strong><br>Limit iam:AddUserToGroup to the ARN of groups without privileges.</li><li><strong>erin → Administrator</strong><br>Remove iam:CreatePolicyVersion, or limit it to policies that are not attached to the identity itself.</li><li><strong>pipeline → Administrator</strong><br>Remove the permission. If it is needed, require a permission boundary.</li></ol>
+<h2>Identities</h2>
+<p class="soft">Open one to see its path here and in the graph.</p>
+<details class="bad" data-path="n8 n8-n0 n0"><summary><span class="verdict">VULNERABLE</span>role/pipeline</summary><div class="inside"><ol><li><strong>Write an inline policy</strong>, critical severity<br><code>iam:PutRolePolicy on role/pipeline</code><br>An inline policy that allows everything is written in the identity, its group or a role it can assume. <a href="https://rhinosecuritylabs.com/aws/aws-privilege-escalation-methods-mitigation/" rel="noreferrer">Reference</a></li></ol></div></details>
+<details class="bad" data-path="n5 n5-n0 n0"><summary><span class="verdict">VULNERABLE</span>user/erin</summary><div class="inside"><ol><li><strong>Edit a policy that is already attached</strong>, critical severity<br><code>edit policy/TeamPolicy, attached to user/erin</code><br>A new default version that allows everything replaces a customer managed policy. <a href="https://rhinosecuritylabs.com/aws/aws-privilege-escalation-methods-mitigation/" rel="noreferrer">Reference</a></li></ol></div></details>
+<details class="bad" data-path="n2 n9 n2-n9 n9-n0 n0"><summary><span class="verdict">VULNERABLE</span>user/bob</summary><div class="inside"><ol><li><strong>Run a Lambda function with another role</strong>, high severity<br><code>run a new Lambda function as role/lambda-admin</code><br>A new function runs the code of the attacker with the permissions of the role passed to it. <a href="https://rhinosecuritylabs.com/aws/aws-privilege-escalation-methods-mitigation/" rel="noreferrer">Reference</a></li></ol></div></details>
+<details class="bad" data-path="n7 n8 n7-n8 n8-n0 n0"><summary><span class="verdict">VULNERABLE</span>user/ci-deploy</summary><div class="inside"><ol><li><strong>Assume a role</strong>, high severity<br><code>assume role/pipeline</code><br>The identity gets temporary credentials of a role that trusts it. <a href="https://aws.amazon.com/blogs/security/how-to-use-trust-policies-with-iam-roles/" rel="noreferrer">Reference</a></li><li><strong>Write an inline policy</strong>, critical severity<br><code>iam:PutRolePolicy on role/pipeline</code><br>An inline policy that allows everything is written in the identity, its group or a role it can assume. <a href="https://rhinosecuritylabs.com/aws/aws-privilege-escalation-methods-mitigation/" rel="noreferrer">Reference</a></li></ol></div></details>
+<details class="bad" data-path="n4 n11 n4-n11 n11-n0 n0"><summary><span class="verdict">VULNERABLE</span>user/dave</summary><div class="inside"><ol><li><strong>Join a group</strong>, high severity<br><code>join group/Admins</code><br>The user joins a group and receives all its permissions. <a href="https://rhinosecuritylabs.com/aws/aws-privilege-escalation-methods-mitigation/" rel="noreferrer">Reference</a></li></ol></div></details>
+<details class="bad" data-path="n3 n2 n9 n3-n2 n2-n9 n9-n0 n0"><summary><span class="verdict">VULNERABLE</span>user/carol</summary><div class="inside"><ol><li><strong>Create an access key for another user</strong>, high severity<br><code>create an access key for user/bob</code><br>A new access key gives permanent programmatic access as another user. <a href="https://rhinosecuritylabs.com/aws/aws-privilege-escalation-methods-mitigation/" rel="noreferrer">Reference</a></li><li><strong>Run a Lambda function with another role</strong>, high severity<br><code>run a new Lambda function as role/lambda-admin</code><br>A new function runs the code of the attacker with the permissions of the role passed to it. <a href="https://rhinosecuritylabs.com/aws/aws-privilege-escalation-methods-mitigation/" rel="noreferrer">Reference</a></li></ol></div></details>
+<details class="admin"><summary><span class="verdict">ADMINISTRATOR</span>role/lambda-admin</summary><div class="inside"><p>It already has full access to the account.</p></div></details>
+<details class="admin"><summary><span class="verdict">ADMINISTRATOR</span>user/alice</summary><div class="inside"><p>It already has full access to the account.</p></div></details>
+<details class="none"><summary><span class="verdict">NO PATH FOUND</span>role/web-server</summary><div class="inside"><p>No known technique leads from here to administrator.</p></div></details>
+<details class="none"><summary><span class="verdict">NO PATH FOUND</span>user/frank</summary><div class="inside"><p>No known technique leads from here to administrator.</p></div></details>
+
+
+<p class="soft">&quot;No path found&quot; does not mean safe: only the techniques listed by --list-techniques are checked. See the limitations in the README. Generated by iam-attack-paths 0.1.0.</p>
+</main>
+<script>
+const svg = document.querySelector("svg");
+for (const item of document.querySelectorAll("details[data-path]")) {
+  item.addEventListener("toggle", () => {
+    for (const old of svg.querySelectorAll(".on")) old.classList.remove("on");
+    const open = document.querySelectorAll("details[data-path][open]");
+    for (const one of open)
+      for (const id of one.dataset.path.split(" ")) document.getElementById(id)?.classList.add("on");
+    svg.classList.toggle("picking", open.length > 0);
+  });
+}
+</script>
+</body>
+</html>
