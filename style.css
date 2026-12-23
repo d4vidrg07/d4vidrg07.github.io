@@ -79,12 +79,6 @@ nav { display: flex; flex-wrap: wrap; gap: .5rem 2rem; margin-bottom: clamp(2.5r
 .project p + p { margin-top: .75rem; }
 .links a { font-weight: 700; margin-right: 1.5rem; }
 
-.skills { padding: 2rem 0 5rem; }
-.skills h2 + p { margin-top: .75rem; }
-dl { margin: 1.75rem 0 3rem; }
-dl div { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 0 2.5rem; padding: .6rem 0; }
-dt { font-weight: 700; }
-.skills h3 + p { margin-top: .5rem; }
 
 footer { background: var(--blue); color: #fff; padding: 3.5rem 0 4rem; }
 footer p { margin-top: .75rem; }
@@ -100,7 +94,7 @@ footer :focus-visible { outline-color: var(--yellow); }
   .hop.cut::before { background: repeating-linear-gradient(var(--red) 0 .4rem, transparent .4rem 1rem); }
 }
 @media (max-width: 44rem) {
-  .project, dl div { grid-template-columns: 1fr; }
+  .project { grid-template-columns: 1fr; }
   .top { padding-bottom: 3rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

@@ -10,7 +10,7 @@ function update() {
   for (const line of lines) line.classList.toggle("closed", !open.includes(line));
   const removed = document.querySelectorAll(".cut").length;
 
-  if (open.length === 2) status.textContent = "Yes, in two ways: through Bob and through ci-deploy.";
+  if (open.length === 2) status.textContent = "Carol can get there in two ways: through Bob or through ci-deploy.";
   else if (open.length === 1) status.textContent = `She still can, through ${open[0].dataset.line}.`;
   else if (removed === FEWEST) status.textContent = "Not any more. You removed two steps, the minimum.";
   else status.textContent = `Not any more. You removed ${removed} steps, but two are enough.`;

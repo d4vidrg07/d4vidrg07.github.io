@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>David, computer engineering student in cybersecurity</title>
-<meta name="description" content="Computer engineering student looking for an internship in cybersecurity or cloud security. Projects in Python, algorithms and AWS IAM.">
+<title>David Ramos</title>
+<meta name="description" content="Computer Engineering student at ULPGC, interested in cybersecurity and cloud security.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#ffc61a">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -18,19 +18,82 @@
   <div class="wrap">
     <nav aria-label="Main">
       <a href="#projects">Projects</a>
-      <a href="#skills">What I can show</a>
+      <a href="#map">Map</a>
       <a href="https://github.com/d4vidrg07">GitHub</a>
     </nav>
-    <h1>I’m David. I’m learning to find the path an attacker would take, and to close it.</h1>
-    <p class="lead">Second-year computer engineering student at ULPGC, in the Canary Islands. I’m looking for an internship in cybersecurity or cloud security, in the Netherlands, Spain or elsewhere in Europe.</p>
+    <h1>David Ramos</h1>
+    <p class="lead">I’m a second-year Computer Engineering student at ULPGC, in Las Palmas de Gran Canaria. I want to work in cybersecurity or cloud security, and I’d like to do an internship in the Netherlands, Spain or somewhere else in Europe. I’m still at the beginning: right now I’m learning AWS IAM, Linux and networking.</p>
   </div>
 </header>
 
 <main>
-<section class="map" aria-labelledby="map-title">
+<section id="projects" aria-labelledby="projects-title">
   <div class="wrap">
-    <h2 id="map-title">Can Carol become administrator?</h2>
-    <p>She works at the help desk of a fictional company and has no special permissions in AWS. Follow the lines. Then click on the steps to remove them, until there is no way through.</p>
+    <h2 id="projects-title">Projects</h2>
+
+    <article class="project">
+      <h3>Algorithms and Programming</h3>
+      <div>
+        <p>Python exercises from this year’s course. I add more as the course goes on.</p>
+        <p class="links"><a href="https://github.com/d4vidrg07/Algorithms-and-Programming">See the code</a></p>
+      </div>
+    </article>
+
+    <article class="project">
+      <h3>Python</h3>
+      <div>
+        <p>Linked lists, classes and a couple of exam exercises.</p>
+        <p class="links"><a href="https://github.com/d4vidrg07/Python">See the code</a></p>
+      </div>
+    </article>
+
+    <article class="project">
+      <h3>Java</h3>
+      <div>
+        <p>Linked lists, object-oriented programming and some concurrency with monitors.</p>
+        <p class="links"><a href="https://github.com/d4vidrg07/java-dsa">See the code</a></p>
+      </div>
+    </article>
+
+    <article class="project">
+      <h3>MIPS Assembly</h3>
+      <div>
+        <p>Small programs for the SPIM simulator, like a GCD, a BCD adder and a matrix sort.</p>
+        <p class="links"><a href="https://github.com/d4vidrg07/MIPS-Assembly">See the code</a></p>
+      </div>
+    </article>
+
+    <article class="project">
+      <h3>Arduino</h3>
+      <div>
+        <p>Labs on the ATmega2560, working with timers, interrupts and I2C.</p>
+        <p class="links"><a href="https://github.com/d4vidrg07/Arduino">See the code</a></p>
+      </div>
+    </article>
+
+    <article class="project">
+      <h3>iam-attack-paths</h3>
+      <div>
+        <p>A Python tool that reads an export of an AWS account and shows which users could end up as administrator.</p>
+        <p class="links"><a href="demo/iam-attack-paths.html">Open the example report</a></p>
+        <p class="state">I made it with a lot of help from AI and I’m still studying how parts of it work. The code is private for now.</p>
+      </div>
+    </article>
+
+    <article class="project">
+      <h3>ssh-log-detector</h3>
+      <div>
+        <p>It will look for brute force and password spraying in SSH logs.</p>
+        <p class="state">Not finished, and private for now. I’m writing the parser and the detectors myself.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="map" id="map" aria-labelledby="map-title">
+  <div class="wrap">
+    <h2 id="map-title">Example from iam-attack-paths</h2>
+    <p>In this made-up AWS account, Carol works at the help desk but can still reach administrator. Click on a step to remove it.</p>
 
     <div class="network" id="network">
       <p class="station start"><strong>Carol</strong><span>help desk</span></p>
@@ -52,74 +115,19 @@
     </div>
 
     <div class="answer">
-      <p id="status" role="status">Yes, in two ways: through Bob and through ci-deploy.</p>
+      <p id="status" role="status">Carol can get there in two ways: through Bob or through ci-deploy.</p>
       <button type="button" id="reset" hidden>Put them back</button>
     </div>
-    <p class="note">This is a real result of iam-attack-paths, my main project. The tool finds these paths and the smallest set of steps to remove.</p>
-  </div>
-</section>
-
-<section id="projects" aria-labelledby="projects-title">
-  <div class="wrap">
-    <h2 id="projects-title">Projects</h2>
-
-    <article class="project">
-      <h3>iam-attack-paths</h3>
-      <div>
-        <p>In AWS, several harmless permissions can add up to full control of an account. This tool reads an export of the users, roles and policies, builds a graph and finds those paths without connecting to AWS.</p>
-        <p>It knows ten escalation techniques, uses Dijkstra and a minimum cut written from scratch, and answers “uncertain” when the data is not enough.</p>
-        <p class="links"><a href="demo/iam-attack-paths.html">Open the example report</a></p>
-        <p class="state">Version 0.1, developed with the help of AI. The code is not public yet.</p>
-      </div>
-    </article>
-
-    <article class="project">
-      <h3>ssh-log-detector</h3>
-      <div>
-        <p>Every server on the internet receives login attempts all day. This tool will tell the noise from a real attack: brute force, password spraying, user enumeration and, above all, a login that works after many failures.</p>
-        <p class="state">In progress. The structure and the tests are ready. The parser and the detectors come next, and I’m writing them myself.</p>
-      </div>
-    </article>
-
-    <article class="project">
-      <h3>Algorithms and Programming</h3>
-      <div>
-        <p>Algorithm exercises in Python, tested automatically, because a fast answer is useless if it is wrong. I’m adding graphs, dynamic programming and branch and bound.</p>
-        <p class="links"><a href="https://github.com/d4vidrg07/Algorithms-and-Programming">See the code</a></p>
-      </div>
-    </article>
-
-    <article class="project">
-      <h3>MIPS Assembly</h3>
-      <div>
-        <p>Thirteen programs that show what happens below a high-level language: registers, memory, the stack and subroutines. A script runs all of them in a simulator, and the README lists the bugs it found.</p>
-        <p class="links"><a href="https://github.com/d4vidrg07/MIPS-Assembly">See the code</a></p>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section id="skills" class="skills" aria-labelledby="skills-title">
-  <div class="wrap">
-    <h2 id="skills-title">What I can show</h2>
-    <p>Each line links to code that you can read.</p>
-    <dl>
-      <div><dt>Python</dt><dd><a href="https://github.com/d4vidrg07/Python">Linked lists from scratch, classes and regular expressions</a></dd></div>
-      <div><dt>Algorithms</dt><dd><a href="https://github.com/d4vidrg07/Algorithms-and-Programming">Exercises with their approach, complexity and tests</a></dd></div>
-      <div><dt>Java</dt><dd><a href="https://github.com/d4vidrg07/java-dsa">Queues, registers and doubly linked lists</a></dd></div>
-      <div><dt>Assembly</dt><dd><a href="https://github.com/d4vidrg07/MIPS-Assembly">MIPS subroutines, stack frames and packed decimal addition</a></dd></div>
-    </dl>
-    <h3>What I’m still learning</h3>
-    <p>AWS, Linux and network security. I’m at the beginning, so I would rather show you how I learn than claim experience that I don’t have.</p>
+    <p class="note">The tool found these two paths in the example account.</p>
   </div>
 </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <h2>Talk to me</h2>
-    <p>My work is at <a href="https://github.com/d4vidrg07">github.com/d4vidrg07</a>. To contact me, <a href="https://github.com/d4vidrg07/d4vidrg07.github.io/issues/new">open an issue</a> in the repository of this page.</p>
-    <p class="note">This page has no cookies and no trackers. It was built with the help of AI.</p>
+    <h2>Contact</h2>
+    <p>You can <a href="https://github.com/d4vidrg07/d4vidrg07.github.io/issues/new">open an issue</a> in the repository of this page.</p>
+    <p class="note">I built this page with the help of AI.</p>
   </div>
 </footer>
 <script src="map.js"></script>
