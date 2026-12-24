@@ -73,9 +73,9 @@ nav { display: flex; flex-wrap: wrap; gap: .5rem 2rem; margin-bottom: clamp(2.5r
 .map .note { margin-top: 1rem; }
 
 /* Projects */
-#projects { padding: 5rem 0 3rem; }
+.projects { padding: 5rem 0 3rem; }
 .project { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: .75rem 2.5rem; padding: 2rem 0; border-top: 2px solid var(--rule); }
-#projects h2 { margin-bottom: 2rem; }
+.projects h2 { margin-bottom: 2rem; }
 .project p + p { margin-top: .75rem; }
 .links a { font-weight: 700; margin-right: 1.5rem; }
 
